@@ -1,0 +1,3 @@
+{"q_id": "fq1", "query": "Türkiye'nin başkenti neresidir?", "relevant_ids": ["f01"]}
+{"q_id": "fq2", "query": "Hangi model çok dilli embedding sağlar?", "relevant_ids": ["f04"]}
+{"q_id": "fq3", "query": "Kosinüs benzerliği neyi ölçer?", "relevant_ids": ["f08"]}

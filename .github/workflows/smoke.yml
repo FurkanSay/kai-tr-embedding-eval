@@ -1,0 +1,36 @@
+name: smoke
+
+# Harness'in uçtan uca çalıştığını gerçek modellerle doğrular.
+# İlk koşu modelleri indirir; HF cache sonraki koşuları hızlandırır.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv (+ Python 3.12)
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            hf-${{ runner.os }}-
+
+      - name: Sync dependencies (Linux'ta CPU torch)
+        run: uv sync
+
+      - name: Smoke test (ilk koşuda gerçek modeller iner)
+        run: uv run pytest tests/test_smoke.py -v

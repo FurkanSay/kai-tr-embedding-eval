@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# uv
+.uv/
+
+# Eval cache & ham vektörler (yeniden üretilebilir, commit'lenmez)
+cache/
+*.npy
+
+# Ham embedding sonuçları (özet summary.md commit'lenir, ham JSON edilmez)
+results/raw.json
+
+# Test/lint cache
+.pytest_cache/
+.ruff_cache/
+
+# Ham tez PDF'i — private repo dahi olsa ham kaynak push edilmez.
+# Altın küme corpus'u golden_set/corpus.jsonl içinde (chunk'lanmış) commit'lenir.
+Only_tez.pdf
+
+# OS / editör
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code lokal ayarları (repo'ya ait değil)
+.claude/

@@ -1,0 +1,8 @@
+# Tüm metin dosyalarını LF olarak normalize et (CI Linux'ta koşar; .sh LF olmalı).
+* text=auto eol=lf
+
+# Kesin LF gereken çalıştırılabilir script.
+*.sh text eol=lf
+
+# JSONL veri dosyaları metindir.
+*.jsonl text eol=lf

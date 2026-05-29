@@ -1,0 +1,22 @@
+{"q_id": "q01", "query": "Bu çalışmada hangi hayvan türleri üzerinde davranış sınıflandırması yapılmıştır?", "relevant_ids": ["c0001", "c0013", "c0224"]}
+{"q_id": "q02", "query": "Gürültü giderme ve veri temizliği için hangi yöntemler kullanılmıştır?", "relevant_ids": ["c0001", "c0074", "c0077"]}
+{"q_id": "q03", "query": "Sınıf dengesizliğini gidermek için hangi veri artırma teknikleri uygulanmıştır?", "relevant_ids": ["c0001", "c0046", "c0095"]}
+{"q_id": "q04", "query": "Öznitelik vektörlerinde boyut indirgeme için hangi yöntem kullanılmıştır?", "relevant_ids": ["c0001", "c0091"]}
+{"q_id": "q05", "query": "PCA uygulamasında varyans koruma eşiği kaç olarak belirlenmiştir?", "relevant_ids": ["c0091"]}
+{"q_id": "q06", "query": "Karşılaştırılan dört derin öğrenme mimarisi hangileridir?", "relevant_ids": ["c0002", "c0187"]}
+{"q_id": "q07", "query": "Modeller hangi üç eğitim aşamasında değerlendirilmiştir?", "relevant_ids": ["c0002", "c0046"]}
+{"q_id": "q08", "query": "TL aşamasından DANN aşamasına ortalama Macro-F1 skoru nasıl değişmiştir?", "relevant_ids": ["c0002", "c0224", "c0227"]}
+{"q_id": "q09", "query": "En yüksek transfer başarısı hangi kaynak-hedef çiftinde ve hangi F1 skoruyla elde edilmiştir?", "relevant_ids": ["c0003", "c0184", "c0186"]}
+{"q_id": "q10", "query": "DANN aşamasında en yüksek ortalama F1 skorunu hangi model mimarisi elde etmiştir?", "relevant_ids": ["c0003", "c0187"]}
+{"q_id": "q11", "query": "BTSS (Davranışsal Aktarılabilirlik Benzerlik Skoru) neyi ölçer ve neye dayanır?", "relevant_ids": ["c0002", "c0069"]}
+{"q_id": "q12", "query": "BTSS analizi sonucunda tanımlanan altı ortak davranış kategorisi nelerdir?", "relevant_ids": ["c0224"]}
+{"q_id": "q13", "query": "Yarı-denetimli çerçevede hedef alan etiketleri hangi ağırlıkla (w_tgt) DANN kaybına dahil edilmiştir?", "relevant_ids": ["c0002", "c0167"]}
+{"q_id": "q14", "query": "Çalışmada toplam kaç deney koşulu değerlendirilmiştir?", "relevant_ids": ["c0002", "c0224"]}
+{"q_id": "q15", "query": "Bu yüksek lisans tezinin danışmanı kimdir?", "relevant_ids": ["c0004"]}
+{"q_id": "q16", "query": "Modellerin karar süreçlerini açıklamak için hangi açıklanabilirlik yöntemi kullanılmıştır?", "relevant_ids": ["c0134"]}
+{"q_id": "q17", "query": "Tam denetimsiz koşulda (w_tgt=0) Macro-F1 skoru kaça düşmüştür ve bunun nedeni nedir?", "relevant_ids": ["c0171", "c0220", "c0227"]}
+{"q_id": "q18", "query": "Denetimsiz koşulda önerilen K-Means Head Adaptation yöntemi hangi Macro-F1 skoruna ulaşmıştır?", "relevant_ids": ["c0003", "c0152", "c0171"]}
+{"q_id": "q19", "query": "IMU (Ataletsel Ölçüm Ünitesi) nedir ve ne işe yarar?", "relevant_ids": ["c0001", "c0009"]}
+{"q_id": "q20", "query": "Hassas Hayvancılık (PLF) kavramı hangi ihtiyaçtan doğmuştur?", "relevant_ids": ["c0008"]}
+{"q_id": "q21", "query": "Üç veya daha fazla koşulun karşılaştırılmasında hangi istatistiksel test ve hangi post-hoc test kullanılmıştır?", "relevant_ids": ["c0132", "c0133"]}
+{"q_id": "q22", "query": "Dinamik Sözde Öz-Eğitim (D-PST) yöntemi nasıl çalışır?", "relevant_ids": ["c0117"]}
