@@ -12,6 +12,7 @@ böylece retrieve tarafı sadece nokta çarpımı yapar.
 
 from __future__ import annotations
 
+import os
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Sequence
 
@@ -84,7 +85,11 @@ class SentenceTransformerProvider(EmbedderProvider):
         self._query_prompt = query_prompt
         self.batch_size = batch_size
         self.model = SentenceTransformer(model_id, device=_auto_device())
-        self.dim = int(self.model.get_sentence_embedding_dimension())
+        # ST 5.x'te get_sentence_embedding_dimension -> get_embedding_dimension.
+        get_dim = getattr(self.model, "get_embedding_dimension", None) or (
+            self.model.get_sentence_embedding_dimension
+        )
+        self.dim = int(get_dim())
 
     def _encode(self, texts: Sequence[str], prompt: str | None) -> np.ndarray:
         embs = self.model.encode(
@@ -130,6 +135,61 @@ class FastEmbedProvider(EmbedderProvider):
 
     def encode_queries(self, texts: Sequence[str]) -> np.ndarray:
         return self._encode(texts)
+
+
+class OllamaProvider(EmbedderProvider):
+    """Yerel Ollama servisinden embedding alır (HTTP /api/embed, stdlib urllib).
+
+    Avantaj: model zaten `ollama pull` ile çekilmişse yeniden indirme yok ve
+    kurulum hafiftir (torch/transformers gerekmez). bge-m3 Ollama'da F16'dır;
+    embedding sıralaması açısından fp32'ye göre farkı ihmal edilebilir.
+
+    Host: OLLAMA_HOST env değişkeni ya da http://localhost:11434.
+    """
+
+    def __init__(
+        self,
+        model_id: str,
+        name: str | None = None,
+        dim: int = 1024,
+        host: str | None = None,
+        batch_size: int = 32,
+    ) -> None:
+        self.model_id = model_id
+        self.name = name or f"ollama-{model_id}"
+        self.dim = dim
+        self.batch_size = batch_size
+        host = host or os.environ.get("OLLAMA_HOST") or "http://localhost:11434"
+        if not host.startswith("http"):
+            host = f"http://{host}"
+        self.host = host.rstrip("/")
+
+    def _embed(self, texts: Sequence[str]) -> np.ndarray:
+        import json
+        import urllib.request
+
+        texts = list(texts)
+        out: list[list[float]] = []
+        for i in range(0, len(texts), self.batch_size):
+            batch = texts[i : i + self.batch_size]
+            payload = json.dumps({"model": self.model_id, "input": batch}).encode("utf-8")
+            req = urllib.request.Request(
+                f"{self.host}/api/embed",
+                data=payload,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                data = json.loads(resp.read())
+            out.extend(data["embeddings"])
+        arr = np.asarray(out, dtype=np.float32)
+        self.dim = int(arr.shape[1])
+        return l2_normalize(arr)
+
+    def encode_corpus(self, texts: Sequence[str]) -> np.ndarray:
+        return self._embed(texts)
+
+    def encode_queries(self, texts: Sequence[str]) -> np.ndarray:
+        return self._embed(texts)
 
 
 class MockEmbedder(EmbedderProvider):
@@ -178,6 +238,8 @@ REGISTRY: dict[str, Callable[[], EmbedderProvider]] = {
     "baseline-bge-base": lambda: FastEmbedProvider(
         "BAAI/bge-base-en-v1.5", name="baseline-bge-base", dim=768
     ),
+    # Yerel Ollama'dan bge-m3 (F16). Kurulu/çekili ise indirme gerektirmez.
+    "bge-m3-ollama": lambda: OllamaProvider("bge-m3", name="bge-m3-ollama", dim=1024),
     "mock": lambda: MockEmbedder(),
 }
 

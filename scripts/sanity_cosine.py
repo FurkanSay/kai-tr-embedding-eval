@@ -26,8 +26,16 @@ from eval.providers import get_provider  # noqa: E402
 
 # (cümle A, cümle B, etiket)
 PAIRS = [
-    ("Toplantı yarına ertelendi.", "Görüşme bir gün sonraya alındı.", "paraphrase (yüksek beklenir)"),
-    ("Toplantı yarına ertelendi.", "Kedi bahçede güneşin altında uyuyor.", "alakasız (düşük beklenir)"),
+    (
+        "Toplantı yarına ertelendi.",
+        "Görüşme bir gün sonraya alındı.",
+        "paraphrase (yüksek beklenir)",
+    ),
+    (
+        "Toplantı yarına ertelendi.",
+        "Kedi bahçede güneşin altında uyuyor.",
+        "alakasız (düşük beklenir)",
+    ),
 ]
 
 
@@ -52,7 +60,8 @@ def main() -> int:
 
     paraphrase, unrelated = sims[0], sims[1]
     ok = paraphrase > unrelated
-    print(f"Sonuç: paraphrase ({paraphrase:.4f}) > alakasız ({unrelated:.4f}) ? -> {'EVET ✅' if ok else 'HAYIR ❌'}")
+    verdict = "EVET ✅" if ok else "HAYIR ❌"
+    print(f"Sonuç: paraphrase ({paraphrase:.4f}) > alakasız ({unrelated:.4f}) ? -> {verdict}")
     if not ok:
         print("Beklenmeyen sonuç: model bu çiftte anlamsal ayrımı yakalayamadı.")
         return 1

@@ -44,7 +44,9 @@ def embed_corpus(
     force: bool = False,
 ) -> tuple[list[str], np.ndarray]:
     """Corpus'u embed eder (cache varsa kullanır). (ids, matrix) döner."""
-    cdir = Path(cache_dir) / provider.name
+    # Cache anahtarı normalize ayarını içermeli: lowercase açık/kapalı farklı
+    # vektörler üretir; aksi halde --no-lowercase yanlışlıkla eski cache'i okur.
+    cdir = Path(cache_dir) / provider.name / f"lc{int(lowercase)}"
     npy = cdir / "corpus.npy"
     idsf = cdir / "ids.json"
     ids = [str(r["id"]) for r in corpus]

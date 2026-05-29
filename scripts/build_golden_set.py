@@ -104,7 +104,10 @@ def build(pdf_path: Path, out_path: Path, target: int, hard_max: int, min_chars:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    print(f"corpus yazıldı: {out_path}  ({len(rows)} chunk, gövde sayfaları {BODY_START}-{body_end - 1})")
+    print(
+        f"corpus yazıldı: {out_path}  ({len(rows)} chunk, "
+        f"gövde sayfaları {BODY_START}-{body_end - 1})"
+    )
     return len(rows)
 
 

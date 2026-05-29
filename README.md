@@ -125,14 +125,46 @@ benzerlik = modelin anlamı kavradığının kanıtı.
 
 ## Sonuçlar
 
-**TBD — eval henüz koşmadı.** Modeller indirilip `run-all.sh` çalıştırılınca
-[results/summary.md](results/summary.md) güncellenecek.
+İlk tur (2026-05-29): 234 chunk corpus, 22 soru, Türkçe lowercase açık, topk=10.
+`bge-m3` yerel Ollama'dan (F16), Qwen3 + baseline sentence-transformers/fastembed
+(full precision). Tam tablo + delta: [results/summary.md](results/summary.md).
 
 | Model | recall@1 | recall@5 | recall@10 | MRR | NDCG@10 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| bge-m3 | TBD | TBD | TBD | TBD | TBD |
-| qwen3-0.6b | TBD | TBD | TBD | TBD | TBD |
-| baseline-bge-base | TBD | TBD | TBD | TBD | TBD |
+| **bge-m3** | **0.4242** | **0.6061** | **0.7045** | **0.7835** | **0.6552** |
+| qwen3-0.6b | 0.1894 | 0.4015 | 0.4621 | 0.4422 | 0.3687 |
+| baseline-bge-base | 0.0909 | 0.2424 | 0.3333 | 0.1966 | 0.2153 |
+
+**Kazanan: bge-m3** — NDCG@10'da baseline'a göre **+0.44**, Qwen3'e göre **+0.29**.
+recall@1 baseline'ın ~4.6 katı (0.09 → 0.42).
+
+### Yorum
+
+- **Migrasyon kararı net:** mevcut prod modeli (fastembed BGE-Base 768d,
+  İngilizce-odaklı) Türkçe corpus'ta en zayıfı. **bge-m3'e geçiş büyük kazanç.**
+- **Sürpriz:** Qwen3-Embedding (2026 MMTEB *global* lideri) burada bge-m3'ün
+  yarısı kadar. Yani **global sıralama Türkçe'ye doğrudan transfer olmadı** —
+  körlemesine Qwen3'e geçmek yanlış olurdu. Eval'in amacı tam da buydu.
+- **Adil olmak için caveat'lar (Qwen3 aleyhine olabilecekler):**
+  1. Test edilen **en küçük varyant (0.6B)**; MMTEB lideri skorlar 4B/8B'den.
+     bge-m3 (568M) ise boyutça yakın ve özellikle çok dilli eğitilmiş.
+  2. **Türkçe lowercase** açıktı. `--no-lowercase` ablasyonu koşuldu
+     ([results/ablation-nolowercase.md](results/ablation-nolowercase.md)):
+     lowercase tüm cased modellere hafif zarar veriyor, en çok Qwen3'e (+0.056
+     NDCG@10). **Ama Qwen3 no-lowercase'de bile (0.42) bge-m3'ün (0.69) çok
+     altında** — confound kararı değiştirmiyor.
+  3. Query instruction'ı generic İngilizce; Qwen3 instruction'a duyarlıdır.
+
+> Sonuç: **bu corpus ve dağıtılabilir 0.6B boyutunda bge-m3 açık tercih.**
+> Qwen3 düşünülecekse 4B/8B varyantı + instruction/normalize ablasyonu ile
+> tekrar ölçülmeli; "MMTEB lideri" varsayımına güvenilmemeli. Ayrıca prod'da
+> Türkçe için lowercase'i kapatmak küçük ama tutarlı bir kazanç sağlıyor.
+
+Yeniden üretmek için:
+```bash
+uv run python -m eval run --models bge-m3-ollama,qwen3-0.6b,baseline-bge-base
+# tam ST (Ollama yerine) için: --models bge-m3,qwen3-0.6b,baseline-bge-base
+```
 
 ---
 
